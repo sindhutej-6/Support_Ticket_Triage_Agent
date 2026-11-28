@@ -62,7 +62,7 @@ def test_webhook_endpoint_with_mocked_agent(monkeypatch):
             ticket_id=99,
         )
 
-    monkeypatch.setattr(main_module, "run_triage_agent", fake_agent)
+    monkeypatch.setattr(main_module, "run_langgraph_triage", fake_agent)
     client = TestClient(main_module.app)
 
     response = client.post(
