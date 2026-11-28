@@ -43,13 +43,14 @@
         message: document.getElementById("message").value
       };
 
-      const res = await fetch("/ticket", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
       const data = await res.json();
-      output.textContent = JSON.stringify(data, null, 2);
+        if (!res.ok) {
+          output.textContent = JSON.stringify(data, null, 2);
+          return;
+        }
+        output.textContent =
+          `Ticket #${data.ticket_id} | Category: ${data.category.toUpperCase()} | Priority: ${data.priority.toUpperCase()}\n\n` +
+          `${data.draft_reply}`;
     });
   </script>
 </body>

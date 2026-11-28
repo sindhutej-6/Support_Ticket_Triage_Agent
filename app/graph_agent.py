@@ -159,10 +159,10 @@ def draft_and_save_node(state: TriageState) -> dict[str, Any]:
             "faq_matches": state.get("faq_matches", []),
         }
         reply_prompt = """
-        Write a concise, polite customer support reply using only the provided order_info and faq_matches.
-        Never reveal other customers' emails or internal records.
-        Return plain reply text only.
-        """
+           Write a concise, polite customer support reply using only the provided order_info and faq_matches.
+           Never reveal other customers' emails or internal records.
+           Return plain text only—do not use Markdown formatting such as **bold**, *italics*, bullet symbols, or code fences.
+           """
         resp = client.chat.completions.create(
             model=MODEL_NAME,
             temperature=0.2,
