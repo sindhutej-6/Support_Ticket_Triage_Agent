@@ -33,6 +33,15 @@ class TicketWebhookRequest(BaseModel):
         examples=["ORD-102"],
     )
 
+@app.get("/")
+def root() -> dict[str, str]:
+    """Welcome endpoint so visiting the base URL in a browser is informative."""
+    return {
+        "service": "Support Ticket Triage Agent API",
+        "docs": "/docs",
+        "health": "/health",
+        "webhook": "POST /ticket",
+    }
 
 @app.on_event("startup")
 def on_startup() -> None:
