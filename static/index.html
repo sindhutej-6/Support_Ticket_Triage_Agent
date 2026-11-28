@@ -35,22 +35,38 @@
     document.getElementById("ticketForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const output = document.getElementById("output");
-      output.textContent = "Triaging ticket...";
+      output.textContent = "Triaging ticket (first request after idle may take ~45s)...";
 
       const payload = {
         customer_email: document.getElementById("email").value,
-        order_id: document.getElementById("orderId").value || null,
+        order_id: document.getElementById("orderId").value.trim() || null,
         message: document.getElementById("message").value
       };
 
-      const data = await res.json();
+      try {
+        const res = await fetch("/ticket", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const rawText = await res.text();
+        let data;
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          output.textContent = `Server returned HTTP ${res.status}:\n${rawText}`;
+          return;
+        }
         if (!res.ok) {
-          output.textContent = JSON.stringify(data, null, 2);
+          output.textContent = `Error (HTTP ${res.status}):\n${JSON.stringify(data, null, 2)}`;
           return;
         }
         output.textContent =
           `Ticket #${data.ticket_id} | Category: ${data.category.toUpperCase()} | Priority: ${data.priority.toUpperCase()}\n\n` +
           `${data.draft_reply}`;
+      } catch (err) {
+        output.textContent = `Network error: ${err.message}`;
+      }
     });
   </script>
 </body>
