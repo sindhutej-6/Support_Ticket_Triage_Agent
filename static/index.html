@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support Ticket Triage Agent</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; background: #0f172a; color: #f8fafc; }
+    .card { background: #1e293b; padding: 24px; border-radius: 12px; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input, textarea { width: 100%; padding: 10px; margin-top: 6px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; box-sizing: border-box; }
+    button { margin-top: 16px; padding: 12px 18px; border: none; border-radius: 8px; background: #38bdf8; color: #0f172a; font-weight: bold; cursor: pointer; }
+    pre { background: #020617; padding: 14px; border-radius: 8px; overflow-x: auto; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Support Ticket Triage</h1>
+    <form id="ticketForm">
+      <label>Customer Email</label>
+      <input type="email" id="email" value="ravi@example.com" required />
+
+      <label>Order ID (optional)</label>
+      <input type="text" id="orderId" placeholder="ORD-102" />
+
+      <label>Support Message</label>
+      <textarea id="message" rows="4" required placeholder="I was charged twice for ORD-102..."></textarea>
+
+      <button type="submit">Submit Ticket</button>
+    </form>
+    <pre id="output">Response will appear here...</pre>
+  </div>
+
+  <script>
+    document.getElementById("ticketForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const output = document.getElementById("output");
+      output.textContent = "Triaging ticket...";
+
+      const payload = {
+        customer_email: document.getElementById("email").value,
+        order_id: document.getElementById("orderId").value || null,
+        message: document.getElementById("message").value
+      };
+
+      const res = await fetch("/ticket", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      output.textContent = JSON.stringify(data, null, 2);
+    });
+  </script>
+</body>
+</html>

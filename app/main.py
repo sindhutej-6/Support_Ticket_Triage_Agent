@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
-
+from fastapi.responses import FileResponse
 from app.agent_tools import TriageResponse
 from app.graph_agent import run_langgraph_triage
 from app.database import init_db
@@ -33,15 +33,11 @@ class TicketWebhookRequest(BaseModel):
         examples=["ORD-102"],
     )
 
+
 @app.get("/")
-def root() -> dict[str, str]:
-    """Welcome endpoint so visiting the base URL in a browser is informative."""
-    return {
-        "service": "Support Ticket Triage Agent API",
-        "docs": "/docs",
-        "health": "/health",
-        "webhook": "POST /ticket",
-    }
+def home() -> FileResponse:
+    """Serve the simple HTML triage UI."""
+    return FileResponse("static/index.html")
 
 @app.on_event("startup")
 def on_startup() -> None:
