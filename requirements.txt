@@ -1,0 +1,7 @@
+﻿python-dotenv
+groq
+pydantic
+fastapi
+uvicorn
+pytest
+langgraph
